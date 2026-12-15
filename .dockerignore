@@ -1,0 +1,12 @@
+.git
+**/node_modules
+**/dist
+backend/target
+backend/data
+backend/logs
+**/.env
+**/.env.*
+qa
+*.md
+start-local.*
+stop-local.*

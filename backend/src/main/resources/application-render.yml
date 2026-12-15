@@ -1,0 +1,18 @@
+# Hosting profile for Render (SPRING_PROFILES_ACTIVE=render, set in the Dockerfile / render.yaml).
+# One web service serves both the API and the built website, backed by Render PostgreSQL.
+# All connection details and secrets come from Render environment variables; none are stored here.
+server:
+  port: ${PORT:10000}
+  forward-headers-strategy: framework
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST}:${DB_PORT:5432}/${DB_NAME}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 5
+  jpa:
+    hibernate:
+      ddl-auto: update

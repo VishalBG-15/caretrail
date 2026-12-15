@@ -1,0 +1,24 @@
+# Zero-install laptop profile: activate with  -Dspring-boot.run.profiles=local  (or SPRING_PROFILES_ACTIVE=local)
+# Data is stored on disk in backend/data/ (H2 in MySQL mode) and survives restarts.
+# Delete the backend/data folder to reset to the seeded demo data.
+server:
+  port: ${SERVER_PORT:8081}
+
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/caretrail;MODE=MySQL;DATABASE_TO_LOWER=TRUE;AUTO_SERVER=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+# Server log is also written to backend/logs/ so errors can be read after the window is closed.
+logging:
+  file:
+    name: logs/caretrail-local.log
+  logback:
+    rollingpolicy:
+      max-file-size: 5MB
+      max-history: 5

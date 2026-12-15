@@ -1,0 +1,25 @@
+# Backend
+target/
+backend/data/
+backend/data-backup/
+backend/logs/
+.run/
+*.class
+*.log
+
+# Frontend
+node_modules/
+dist/
+*.local
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
